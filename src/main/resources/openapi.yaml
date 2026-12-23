@@ -44,6 +44,30 @@ paths:
               schema:
                 $ref: '#/components/schemas/Book'
 
+  /api/books/author/{author}:
+    get:
+      summary: Search Books by Author
+      description: Returns all books by the given author (case-insensitive). Returns an empty list if none match.
+      operationId: getBooksByAuthor
+      tags:
+        - Books
+      parameters:
+        - name: author
+          in: path
+          description: Author name to search for
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A list of matching books (possibly empty).
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Book'
+
   /api/books/{id}:
     get:
       summary: Get Book by ID
