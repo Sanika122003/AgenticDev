@@ -7,7 +7,9 @@ on:
     - cron: "20 5 * * *"
       timezone: "Europe/London"
       
-engine: copilot
+engine:
+  id: copilot
+  model: gpt-4o
 
 network:
   allowed:
