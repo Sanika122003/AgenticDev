@@ -37,6 +37,11 @@ public class BookService {
         return bookRepository.findById(id);
     }
 
+    // Read: Get all books by author (case-insensitive)
+    public List<Book> getBooksByAuthor(String author) {
+        return bookRepository.findByAuthorIgnoreCase(author);
+    }
+
     // Delete a book
     public void deleteBook(Long id) {
         bookRepository.deleteById(id);
